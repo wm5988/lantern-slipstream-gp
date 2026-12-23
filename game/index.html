@@ -447,6 +447,7 @@ function finishRace(){
   if(G.finishPlace===1){ save.trophies++; persist(); }
   const pts=[10,8,6,5,4,3,2,1];
   order.forEach((r,i)=>{ G.points[r.name]=(G.points[r.name]||0)+pts[i]; });
+  if(G.championship){ save.champ={round:G.champRound,points:Object.assign({},G.points)}; persist(); }
   G.mode='finish'; sfx.fanfare();
   spawnParticles(90,'#ffd23e',700,-260);
 }
@@ -830,7 +831,7 @@ function drawHUD(track){
   text(Math.round(G.speed/MAX_SPEED*212)+' km/h',W-30,56,30,'#fff','right');
   text('★ '+G.coins,W-30,82,17,'#ffd23e','right');
   panel(16,110,236,74);
-  text('TIME  '+fmtTime((G.mode==='race'?G.now:G.raceStart)-G.raceStart),28,134,15,'#cdd8ff');
+  text('TIME  '+fmtTime(G.finished?G.finishTime:(G.mode==='race'?G.now-G.raceStart:0)),28,134,15,'#cdd8ff');
   text('LAP    '+fmtTime(G.lastLap),28,156,15,'#fff');
   text('BEST  '+fmtTime(G.bestLap),28,178,15,'#8affc1');
   /* item slot */
